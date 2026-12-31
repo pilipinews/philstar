@@ -3,14 +3,13 @@
 namespace Pilipinews\Website\Philstar;
 
 use Pilipinews\Common\Article;
-use Pilipinews\Common\Interfaces\ScraperInterface;
-use Pilipinews\Common\Scraper as AbstractScraper;
+use Pilipinews\Common\ScraperInterface;
+use Pilipinews\Common\AbstractScraper;
 
 /**
- * Philippine Star Scraper
- *
  * @package Pilipinews
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class Scraper extends AbstractScraper implements ScraperInterface
 {
@@ -22,20 +21,30 @@ class Scraper extends AbstractScraper implements ScraperInterface
     /**
      * Returns the contents of an article.
      *
-     * @param  string $link
+     * @param string $link
+     *
      * @return \Pilipinews\Common\Article
      */
     public function scrape($link)
     {
-        $this->prepare((string) $link);
+        $this->load($link);
 
-        $this->remove((array) $this->removables);
+        $this->remove($this->removables);
 
-        $title = $this->title('#sports_title');
+        if ($this->dom->filter('h1')->count() > 0)
+        {
+            $title = $this->getTitle('h1');
+        }
+        else
+        {
+            $title = $this->getTitle('#sports_title');
+        }
 
-        $body = $this->body('#sports_article_writeup');
+        $selector = '#sports_article_writeup';
 
-        $html = $this->html($body);
+        $body = $this->getBody($selector);
+
+        $html = $this->toText($body);
 
         return new Article($title, $html, $link);
     }
