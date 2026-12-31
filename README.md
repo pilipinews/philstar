@@ -2,10 +2,11 @@
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
 [![Software License][ico-license]][link-license]
-[![Build Status][ico-travis]][link-travis]
-[![Coverage Status][ico-scrutinizer]][link-scrutinizer]
-[![Quality Score][ico-code-quality]][link-code-quality]
+[![Build Status][ico-build]][link-build]
+[![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
+
+A news scraper for the [Philippine Star](https://www.philstar.com/) website.
 
 ## Installation
 
@@ -15,36 +16,41 @@ Install `Philippine Star` via [Composer](https://getcomposer.org/):
 $ composer require pilipinews/philstar
 ```
 
-## Changelog
+## Basic usage
 
-Please see [CHANGELOG][link-changelog] for more information what has changed recently.
+```php
+use Pilipinews\Website\Philstar\Scraper;
 
-## Testing
+$scraper = new Scraper();
+$article = $scraper->scrape('https://www.philstar.com/...');
 
-``` bash
-$ composer test
+echo $article->getTitle();
+echo $article->getBody();
+echo $article->getPost();
 ```
 
-## Credits
+## Changelog
 
-- [All contributors][link-contributors]
+Please see [CHANGELOG][link-changelog] for more recent changes and latest updates.
+
+## Contributing
+
+See [CONTRIBUTING][link-contributing] on how to contribute to the project.
 
 ## License
 
 The MIT License (MIT). Please see [LICENSE][link-license] for more information.
 
-[ico-code-quality]: https://img.shields.io/scrutinizer/g/pilipinews/philstar.svg?style=flat-square
+[ico-build]: https://img.shields.io/github/actions/workflow/status/pilipinews/philstar/build.yml?style=flat-square
+[ico-coverage]: https://img.shields.io/codecov/c/github/pilipinews/philstar?style=flat-square
 [ico-downloads]: https://img.shields.io/packagist/dt/pilipinews/philstar.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
-[ico-scrutinizer]: https://img.shields.io/scrutinizer/coverage/g/pilipinews/philstar.svg?style=flat-square
-[ico-travis]: https://img.shields.io/travis/pilipinews/philstar/master.svg?style=flat-square
 [ico-version]: https://img.shields.io/packagist/v/pilipinews/philstar.svg?style=flat-square
 
+[link-build]: https://github.com/pilipinews/philstar/actions
 [link-changelog]: https://github.com/pilipinews/philstar/blob/master/CHANGELOG.md
-[link-code-quality]: https://scrutinizer-ci.com/g/pilipinews/philstar
-[link-contributors]: https://github.com/pilipinews/philstar/contributors
+[link-contributing]: https://github.com/pilipinews/philstar/blob/master/CONTRIBUTING.md
+[link-coverage]: https://app.codecov.io/gh/pilipinews/philstar
 [link-downloads]: https://packagist.org/packages/pilipinews/philstar
 [link-license]: https://github.com/pilipinews/philstar/blob/master/LICENSE.md
 [link-packagist]: https://packagist.org/packages/pilipinews/philstar
-[link-scrutinizer]: https://scrutinizer-ci.com/g/pilipinews/philstar/code-structure
-[link-travis]: https://travis-ci.org/pilipinews/philstar
