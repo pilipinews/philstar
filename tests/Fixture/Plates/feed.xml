@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<rss>
+  <channel>
+    <item>
+      <title>One</title>
+      <link>https://www.philstar.com/headlines/2027/01/01/1/one</link>
+      <description>One.</description>
+    </item>
+    <item>
+      <title>Two</title>
+      <link>https://www.philstar.com/sports/2027/01/01/2/two</link>
+      <description>Two.</description>
+    </item>
+  </channel>
+</rss>
