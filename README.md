@@ -6,7 +6,7 @@
 [![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
-A news scraper for the [Philippine Star](https://www.philstar.com/) website.
+A crawler and scraper for the [Philippine Star](https://www.philstar.com/) website.
 
 ## Installation
 

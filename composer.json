@@ -1,6 +1,6 @@
 {
   "name": "pilipinews/philstar",
-  "description": "A news scraper for Philippine Star.",
+  "description": "Crawler, scraper for Philippine Star.",
   "homepage": "https://pilipinews.com/",
   "license": "MIT",
   "authors":
